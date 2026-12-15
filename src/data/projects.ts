@@ -217,8 +217,8 @@ export const caseStudies: CaseStudy[] = [
       es: 'Reunir juegos instalados, juego en la nube y varios lanzadores en una sola interfaz, cómoda con mando y pensada para Linux de escritorio o handheld.',
     },
     description: {
-      en: 'GamesApp combines a React and TypeScript interface with a Rust and Tauri desktop layer. It brings together Steam, Heroic, Lutris, Nexus and xCloud, tracks duplicate titles across sources, and routes local launches through the relevant compatibility tools. Recent work has focused on Proton launch behavior, xCloud controller input and the still-unresolved connection stats display.',
-      es: 'GamesApp combina una interfaz en React y TypeScript con una capa de escritorio en Rust y Tauri. Reúne Steam, Heroic, Lutris, Nexus y xCloud, identifica títulos repetidos entre fuentes y usa las herramientas de compatibilidad correspondientes al abrir juegos locales. El trabajo reciente ha abordado el arranque con Proton, el mando en xCloud y un problema aún abierto con la visualización de las métricas de conexión.',
+      en: 'GamesApp combines a React and TypeScript interface with a Rust and Tauri desktop layer. It brings together Steam, Heroic, Lutris, Nexus and xCloud, tracks duplicate titles across sources, and routes local launches through the relevant compatibility tools.',
+      es: 'GamesApp combina una interfaz en React y TypeScript con una capa de escritorio en Rust y Tauri. Reúne Steam, Heroic, Lutris, Nexus y xCloud, identifica títulos repetidos entre fuentes y usa las herramientas de compatibilidad correspondientes al abrir juegos locales.',
     },
     agenticRole: {
       en: 'Codex and Antigravity have both contributed to implementation and debugging. I compare their proposed changes against the actual launch flow and test the resulting build on my NixOS setup.',
@@ -231,12 +231,12 @@ export const caseStudies: CaseStudy[] = [
     challenges: {
       en: [
         'Unifying installed and cloud libraries while avoiding duplicate game entries.',
-        'Passing controller input to a web-based xCloud session and investigating why its connection stats are still missing.',
+        'Passing controller input to a web-based xCloud session.',
         'Matching Nexus and Proton launch behavior without opening Nexus as a second game launcher window.',
       ],
       es: [
         'Unificar bibliotecas locales y en la nube sin repetir los juegos que aparecen en varias fuentes.',
-        'Entregar el mando a xCloud y revisar por qué sus métricas de conexión todavía no aparecen.',
+        'Entregar el mando a xCloud desde la app de escritorio.',
         'Ajustar el arranque con Nexus y Proton sin abrir su interfaz como una segunda ventana.',
       ],
     },

@@ -1,8 +1,8 @@
 // Extra context is kept separate from the short descriptions shown on each card.
 export const archiveDetails: Record<string, { es: string; en: string }> = {
   GamesApp: {
-    es: 'Una biblioteca de escritorio Linux que reúne juegos de Steam, Heroic, Lutris, Nexus y xCloud. El cliente Tauri conecta la interfaz React con servicios Rust para consultar catálogos y abrir juegos usando sus herramientas de compatibilidad. El trabajo actual también revisa el mando y las métricas de conexión en xCloud; el ping todavía no se muestra de forma consistente.',
-    en: 'A Linux desktop library that brings together games from Steam, Heroic, Lutris, Nexus and xCloud. The Tauri client connects a React interface to Rust services that read catalogs and launch games through their compatibility tools. Current work also investigates xCloud controller input and connection stats; the ping is not yet displaying consistently.',
+    es: 'Una biblioteca de escritorio Linux que reúne juegos de Steam, Heroic, Lutris, Nexus y xCloud. El cliente Tauri conecta la interfaz React con servicios Rust para consultar catálogos y abrir juegos usando sus herramientas de compatibilidad. La interfaz unifica juegos instalados y en la nube, y permite recorrer la biblioteca con mando.',
+    en: 'A Linux desktop library that brings together games from Steam, Heroic, Lutris, Nexus and xCloud. The Tauri client connects a React interface to Rust services that read catalogs and launch games through their compatibility tools. It unifies installed and cloud games in a library that can be navigated with a controller.',
   },
   'Espacio Personal': {
     es: 'Espacio Personal guarda documentos como archivos locales y reconstruye un índice SQLite para búsqueda y enlaces. Su app Compose Multiplatform incluye notas por bloques y proyectos; Android consulta el servicio privado del equipo por Tailscale. El servidor MCP usa stdio y ofrece operaciones para que agentes locales busquen y editen el mismo espacio. El proyecto está evolucionando hacia una experiencia de notas y proyectos llamada Proyectos.',

@@ -204,6 +204,45 @@ export const ecosystemNodes: EcosystemNode[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
+    id: 'noticias-inteligentes',
+    title: 'Noticias Inteligentes',
+    category: 'Agentic AI',
+    visibility: 'private',
+    tagline: {
+      en: 'A news reader that checks sources and lets you ask follow-up questions',
+      es: 'Noticias con fuentes consultables y preguntas sobre cada artículo',
+    },
+    objective: {
+      en: 'Follow recent technology news by topic without losing the original sources or reading the same story twice.',
+      es: 'Seguir noticias recientes de tecnología por tema, conservar sus fuentes y evitar historias repetidas.',
+    },
+    description: {
+      en: 'This Android app uses Gemini with Google Search grounding to find and summarize recent stories. It keeps articles in Room for offline reading, checks new headlines against existing ones, and lets me ask contextual questions from an article. Background updates prepare a daily notification.',
+      es: 'La app Android usa Gemini con búsqueda de Google para encontrar y resumir noticias recientes. Guarda artículos en Room para leerlos sin conexión, compara titulares nuevos con los existentes y permite preguntar sobre cada noticia. La actualización en segundo plano prepara una notificación diaria.',
+    },
+    agenticRole: {
+      en: 'I developed the app with Antigravity and Codex, defining the news selection prompts, source handling and verification of generated articles against the app flow.',
+      es: 'Desarrollé la app con Antigravity y Codex; definí los prompts de selección, el manejo de fuentes y la verificación de los artículos generados dentro del flujo de la app.',
+    },
+    architecture: {
+      en: 'Jetpack Compose → ViewModel / Repository → Gemini API with Google Search grounding → Room cache; background refresh and notifications run through Android workers.',
+      es: 'Jetpack Compose → ViewModel / Repository → API de Gemini con búsqueda de Google → caché Room; la actualización y las notificaciones corren en segundo plano.',
+    },
+    challenges: {
+      en: [
+        'Keep source links attached to generated articles so readers can inspect the original reporting.',
+        'Fetch topics concurrently while inserting results incrementally and filtering repeated stories.',
+        'Keep article questions tied to the current story while allowing fresh web searches.',
+      ],
+      es: [
+        'Conservar los enlaces a las fuentes para comprobar cada noticia en su publicación original.',
+        'Consultar temas en paralelo, mostrar resultados a medida que llegan y filtrar historias repetidas.',
+        'Mantener las preguntas ligadas al artículo abierto y permitir búsquedas recientes.',
+      ],
+    },
+    stack: ['Kotlin', 'Jetpack Compose', 'Gemini API', 'Room', 'WorkManager'],
+  },
+  {
     id: 'gamesapp',
     title: 'GamesApp',
     category: 'Linux & Systems',

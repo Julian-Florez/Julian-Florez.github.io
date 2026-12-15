@@ -12,7 +12,7 @@ export interface EcosystemNode {
 export interface CaseStudy {
   id: string;
   title: string;
-  category: 'Agentic AI' | 'Systems & VR' | 'KMP & Android';
+  category: 'Agentic AI' | 'Systems & VR' | 'KMP & Android' | 'Linux & Systems';
   visibility: 'public' | 'private';
   repoUrl?: string;
   tagline: { en: string; es: string };
@@ -203,6 +203,84 @@ export const ecosystemNodes: EcosystemNode[] = [
 ];
 
 export const caseStudies: CaseStudy[] = [
+  {
+    id: 'gamesapp',
+    title: 'GamesApp',
+    category: 'Linux & Systems',
+    visibility: 'private',
+    tagline: {
+      en: 'One game library for Linux desktop and handhelds',
+      es: 'Una biblioteca de juegos para Linux y handhelds',
+    },
+    objective: {
+      en: 'Bring installed PC games, cloud gaming and launchers into one controller-friendly interface for a Linux desktop or handheld.',
+      es: 'Reunir juegos instalados, juego en la nube y varios lanzadores en una sola interfaz, cómoda con mando y pensada para Linux de escritorio o handheld.',
+    },
+    description: {
+      en: 'GamesApp combines a React and TypeScript interface with a Rust and Tauri desktop layer. It brings together Steam, Heroic, Lutris, Nexus and xCloud, tracks duplicate titles across sources, and routes local launches through the relevant compatibility tools. Recent work has focused on Proton launch behavior, xCloud controller input and the still-unresolved connection stats display.',
+      es: 'GamesApp combina una interfaz en React y TypeScript con una capa de escritorio en Rust y Tauri. Reúne Steam, Heroic, Lutris, Nexus y xCloud, identifica títulos repetidos entre fuentes y usa las herramientas de compatibilidad correspondientes al abrir juegos locales. El trabajo reciente ha abordado el arranque con Proton, el mando en xCloud y un problema aún abierto con la visualización de las métricas de conexión.',
+    },
+    agenticRole: {
+      en: 'Codex and Antigravity have both contributed to implementation and debugging. I compare their proposed changes against the actual launch flow and test the resulting build on my NixOS setup.',
+      es: 'Codex y Antigravity han participado en la implementación y depuración. Contrasto sus cambios con el flujo real de lanzamiento y pruebo las compilaciones en mi entorno NixOS.',
+    },
+    architecture: {
+      en: 'React / TypeScript UI → Tauri commands → Rust launch and connector services → Steam, Heroic, Lutris, Nexus or xCloud.',
+      es: 'Interfaz React / TypeScript → comandos Tauri → servicios Rust de conexión y lanzamiento → Steam, Heroic, Lutris, Nexus o xCloud.',
+    },
+    challenges: {
+      en: [
+        'Unifying installed and cloud libraries while avoiding duplicate game entries.',
+        'Passing controller input to a web-based xCloud session and investigating why its connection stats are still missing.',
+        'Matching Nexus and Proton launch behavior without opening Nexus as a second game launcher window.',
+      ],
+      es: [
+        'Unificar bibliotecas locales y en la nube sin repetir los juegos que aparecen en varias fuentes.',
+        'Entregar el mando a xCloud y revisar por qué sus métricas de conexión todavía no aparecen.',
+        'Ajustar el arranque con Nexus y Proton sin abrir su interfaz como una segunda ventana.',
+      ],
+    },
+    stack: ['Rust', 'Tauri', 'React', 'TypeScript', 'NixOS', 'Proton'],
+  },
+  {
+    id: 'espacio-personal',
+    title: 'Espacio Personal',
+    category: 'Linux & Systems',
+    visibility: 'private',
+    tagline: {
+      en: 'Notes, projects and a private MCP for AI tools',
+      es: 'Notas, proyectos y un MCP privado para agentes',
+    },
+    objective: {
+      en: 'Keep notes and project material in files I control, while making the same workspace usable from Linux, Android and local AI agents.',
+      es: 'Guardar notas y proyectos en archivos bajo mi control, y poder trabajar con ellos desde Linux, Android y agentes locales.',
+    },
+    description: {
+      en: 'The app pairs a Kotlin Compose Multiplatform client with a local Rust service, a rebuildable SQLite search index and an MCP server over stdio. The client handles notes, nested blocks and project views; Android connects to the host over Tailscale. Recent work adds richer Markdown and Mermaid rendering, deeper block editing, and MCP operations for managing project folders and lifecycle.',
+      es: 'La app une un cliente Kotlin con Compose Multiplatform, un servicio local en Rust, un índice de búsqueda SQLite reconstruible y un servidor MCP por stdio. El cliente trabaja con notas, bloques anidados y vistas de proyectos; Android se conecta al equipo anfitrión mediante Tailscale. El trabajo reciente amplía la edición de Markdown y Mermaid y agrega operaciones MCP para administrar carpetas y estados de proyectos.',
+    },
+    agenticRole: {
+      en: 'Codex and Antigravity both contribute to implementation and review. The MCP gives local agents tools to search and edit workspace content through the same service used by the app.',
+      es: 'Codex y Antigravity participan en la implementación y revisión. El MCP permite que agentes locales busquen y editen el espacio mediante el mismo servicio que usa la app.',
+    },
+    architecture: {
+      en: 'Compose Multiplatform client → private Rust daemon / versioned API → local document files + rebuildable SQLite index; MCP connects over stdio.',
+      es: 'Cliente Compose Multiplatform → daemon Rust privado / API versionada → archivos locales + índice SQLite reconstruible; el MCP se conecta por stdio.',
+    },
+    challenges: {
+      en: [
+        'Keep document files authoritative while making search and backlinks available through a rebuildable index.',
+        'Expose read and write tools to local agents without publishing the MCP service on the network.',
+        'Let Android use the host workspace through Tailscale without creating a separate offline copy.',
+      ],
+      es: [
+        'Mantener los archivos como fuente principal y ofrecer búsqueda y enlaces mediante un índice reconstruible.',
+        'Dar herramientas de lectura y escritura a agentes locales sin publicar el MCP en la red.',
+        'Conectar Android al espacio del anfitrión por Tailscale sin crear una copia offline separada.',
+      ],
+    },
+    stack: ['Kotlin', 'Compose Multiplatform', 'Rust', 'SQLite', 'MCP', 'Tailscale'],
+  },
   {
     id: 'careeros',
     title: 'CareerOS',
@@ -463,6 +541,8 @@ export const kmpGames = [
 ];
 
 export const archiveItems: ArchiveItem[] = [
+  { name: 'GamesApp', category: 'Linux & Systems', visibility: 'private', lang: 'Rust / TypeScript', desc: { en: 'Unified Linux game library for local launchers and xCloud, with controller support.', es: 'Biblioteca unificada para lanzadores Linux y xCloud, con soporte para mando.' } },
+  { name: 'Espacio Personal', category: 'Linux & Systems', visibility: 'private', lang: 'Kotlin / Rust / MCP', desc: { en: 'Local-first notes and project workspace with an MCP server for local agents.', es: 'Notas y proyectos local-first con un servidor MCP para agentes locales.' } },
   { name: 'CareerOS', category: 'Agentic AI', visibility: 'local', lang: 'Python / Kotlin / Typst', desc: { en: 'Multi-agent career, job matching & Typst CV platform.', es: 'Plataforma multi-agente de carrera, empleo y CVs en Typst.' } },
   { name: 'Agi', category: 'Agentic AI', visibility: 'private', lang: 'QML / Python', desc: { en: 'Unified Antigravity desktop harness with floating orbs in Quickshell & Nautilus.', es: 'Harness de escritorio con orbes flotantes en Quickshell y Nautilus.' } },
   { name: 'ragecallsim', category: 'Agentic AI', visibility: 'public', lang: 'TypeScript', url: 'https://github.com/Julian-Florez/ragecallsim', desc: { en: 'AI customer service training simulator with adaptive difficulty & evaluation.', es: 'Simulador de entrenamiento con IA conversacional y evaluación adaptativa.' } },

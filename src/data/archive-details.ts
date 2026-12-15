@@ -1,5 +1,13 @@
 // Extra context is kept separate from the short descriptions shown on each card.
 export const archiveDetails: Record<string, { es: string; en: string }> = {
+  GamesApp: {
+    es: 'Una biblioteca de escritorio Linux que reúne juegos de Steam, Heroic, Lutris, Nexus y xCloud. El cliente Tauri conecta la interfaz React con servicios Rust para consultar catálogos y abrir juegos usando sus herramientas de compatibilidad. El trabajo actual también revisa el mando y las métricas de conexión en xCloud; el ping todavía no se muestra de forma consistente.',
+    en: 'A Linux desktop library that brings together games from Steam, Heroic, Lutris, Nexus and xCloud. The Tauri client connects a React interface to Rust services that read catalogs and launch games through their compatibility tools. Current work also investigates xCloud controller input and connection stats; the ping is not yet displaying consistently.',
+  },
+  'Espacio Personal': {
+    es: 'Espacio Personal guarda documentos como archivos locales y reconstruye un índice SQLite para búsqueda y enlaces. Su app Compose Multiplatform incluye notas por bloques y proyectos; Android consulta el servicio privado del equipo por Tailscale. El servidor MCP usa stdio y ofrece operaciones para que agentes locales busquen y editen el mismo espacio. El proyecto está evolucionando hacia una experiencia de notas y proyectos llamada Proyectos.',
+    en: 'Espacio Personal stores documents as local files and rebuilds a SQLite index for search and links. Its Compose Multiplatform app includes block-based notes and projects; Android connects to the host service over Tailscale. The MCP server uses stdio and gives local agents tools to search and edit that same workspace. The project is evolving toward a notes and projects experience called Proyectos.',
+  },
   CareerOS: {
     es: 'Conecté un backend en Python y SQLite con generación de CV en Typst y una aplicación Android. El entorno de desarrollo se define con Nix; las pruebas comprueban la transformación de datos antes de producir el PDF.',
     en: 'I connected a Python and SQLite backend to Typst resume generation and an Android app. Nix defines the development environment, while tests check the data transformation before producing a PDF.',
